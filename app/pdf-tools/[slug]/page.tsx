@@ -30,11 +30,21 @@ export default async function PDFToolPage({ params }: Props) {
   const { slug } = await params;
   const config = routeConfig[slug];
   if (!config) notFound();
+  const canonicalUrl = `${SITE_URL}/pdf-tools/${slug}`;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "PDF Tools", item: `${SITE_URL}/pdf-tools` },
+      { "@type": "ListItem", position: 3, name: config.title, item: canonicalUrl },
+    ],
+  };
   return (
     <SidebarScaffold title={config.title}>
       <main className="mx-auto max-w-6xl px-4 py-8">
         <Breadcrumbs items={[{ label: "PDF Tools", href: "/pdf-tools" }, { label: config.title }]} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: config.title, url: `${SITE_URL}/pdf-tools/${slug}`, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
         <h1 className="font-serif text-3xl italic sm:text-4xl">{config.title}</h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-(--muted)">{config.description} Processing happens locally in the browser with pdf-lib.</p>
         <section className="mt-8"><PDFToolsSuite mode={config.mode} /></section>

@@ -50,11 +50,21 @@ export default async function ImageToolPage({ params }: Props) {
   const config = routeConfig[slug];
   if (!config) notFound();
   const requiresApi = slug === "ai-image-upscaler" || slug === "background-remover" || slug === "ai-image-enhancer" || slug === "ai-photo-editor";
+  const canonicalUrl = `${SITE_URL}/image-tools/${slug}`;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Image Tools", item: `${SITE_URL}/image-tools` },
+      { "@type": "ListItem", position: 3, name: config.title, item: canonicalUrl },
+    ],
+  };
   return (
     <SidebarScaffold title={config.title}>
       <main className="mx-auto max-w-6xl px-4 py-8">
         <Breadcrumbs items={[{ label: "Image Tools", href: "/image-tools" }, { label: config.title }]} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: config.title, url: `${SITE_URL}/image-tools/${slug}`, applicationCategory: "MultimediaApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
         <h1 className="font-serif text-3xl italic sm:text-4xl">{config.title}</h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-(--muted)">{config.description} Processing uses browser APIs; uploaded files are not sent to our server.</p>
         {requiresApi ? (
