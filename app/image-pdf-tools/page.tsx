@@ -74,6 +74,37 @@ export default function ImagePDFToolsPage() {
             </div>
           </article>
         </div>
+
+        <section className="mt-10 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
+          <h2 className="font-serif text-2xl italic text-(--ink)">Choosing the Right File Workflow</h2>
+          <p className="mt-3 text-sm leading-7 text-(--muted)">
+            Use the <strong className="text-(--ink)">Image Tools</strong> section when you need to adjust pixel dimensions, reduce file sizes to meet upload limits, or convert between JPG, PNG, and WebP formats for web publishing. Use the <strong className="text-(--ink)">PDF Tools</strong> section when preparing multi-page documents—combining separate PDFs, extracting specific pages, fixing page orientation, or bundling images into a single PDF file.
+          </p>
+          <p className="mt-3 text-sm leading-7 text-(--muted)">
+            A common workflow is to first resize and compress scanned photos using the Image Compressor, then combine the optimized images into one lightweight document using the JPG to PDF tool.
+          </p>
+        </section>
+
+        <section className="mt-6 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
+          <h2 className="font-serif text-2xl italic text-(--ink)">Privacy &amp; Client-Side Execution</h2>
+          <p className="mt-3 text-sm leading-7 text-(--muted)">
+            All standard image and PDF utilities in this suite run directly in your web browser using Canvas APIs and <code>pdf-lib</code>. Files are read locally in memory, processed on your device, and offered back as direct browser downloads without uploading content to a server or requiring an account.
+          </p>
+        </section>
+
+        <section className="mt-6 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
+          <h2 className="font-serif text-2xl italic text-(--ink)">Frequently Asked Questions</h2>
+          <div className="mt-4 space-y-4 text-sm leading-7 text-(--muted)">
+            <div>
+              <h3 className="text-base font-semibold text-(--ink)">Are these tools free to use?</h3>
+              <p>Yes. Every browser-based image and PDF utility in the suite is free to use with no account signup or watermarks.</p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-(--ink)">Which browsers are supported?</h3>
+              <p>Modern versions of Chrome, Edge, Firefox, and Safari on desktop and mobile devices are supported.</p>
+            </div>
+          </div>
+        </section>
       </main>
     </SidebarScaffold>
   );
