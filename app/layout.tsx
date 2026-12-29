@@ -25,7 +25,10 @@ const structuredData = [
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
-      logo: DEFAULT_OG_IMAGE,
+      logo: {
+        "@type": "ImageObject",
+        url: DEFAULT_OG_IMAGE,
+      },
     },
   },
   {
@@ -33,7 +36,10 @@ const structuredData = [
     "@type": "Organization",
     name: SITE_BRAND,
     url: SITE_URL,
-    logo: DEFAULT_OG_IMAGE,
+    logo: {
+      "@type": "ImageObject",
+      url: DEFAULT_OG_IMAGE,
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "support",
