@@ -48,8 +48,40 @@ export default async function PDFToolPage({ params }: Props) {
         <h1 className="font-serif text-3xl italic sm:text-4xl">{config.title}</h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-(--muted)">{config.description} Processing happens locally in the browser with pdf-lib.</p>
         <section className="mt-8"><PDFToolsSuite mode={config.mode} /></section>
-        <section className="mt-10 rounded-3xl border border-(--border) bg-white p-6"><h2 className="font-serif text-2xl italic">How to Use</h2><ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-(--muted)"><li>Select the PDF or image files required for this operation.</li><li>Enter page or rotation settings when applicable.</li><li>Process the file and review the progress status.</li><li>Download the generated document.</li></ol></section>
-        <section className="mt-6 rounded-3xl border border-(--border) bg-white p-6"><h2 className="font-serif text-2xl italic">Frequently Asked Questions</h2><div className="mt-4 space-y-4 text-sm leading-7 text-(--muted)"><div><h3 className="text-base font-semibold text-(--ink)">Are PDF files uploaded?</h3><p>No. Supported operations run locally in this browser using pdf-lib.</p></div><div><h3 className="text-base font-semibold text-(--ink)">Can I process password-protected PDFs?</h3><p>No. Remove password protection only if you are authorized to modify it, then upload the unlocked PDF.</p></div></div></section>
+        <section className="mt-10 rounded-3xl border border-(--border) bg-white p-6">
+          <h2 className="font-serif text-2xl italic">How to Use {config.title}</h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-(--muted)">
+            <li>Select the PDF or image files from your computer or mobile device for this operation.</li>
+            <li>Specify any required options such as page order, page range to extract, or rotation angle (90°, 180°, or 270°).</li>
+            <li>Start processing and wait for the browser to rebuild the document using <code>pdf-lib</code>.</li>
+            <li>Review the confirmation status and download your updated PDF file directly to your device.</li>
+          </ol>
+        </section>
+        <section className="mt-6 rounded-3xl border border-(--border) bg-white p-6">
+          <h2 className="font-serif text-2xl italic">Practical Tips for Working with PDFs</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-(--muted)">
+            <li>Before converting large photos to PDF, compressing them with our Image Compressor helps keep the final PDF small enough for email attachments and upload portals.</li>
+            <li>Double-check page order and orientation after downloading when preparing official submissions, resumes, or legal paperwork.</li>
+            <li>If a file is very large and takes extra time, close unused browser tabs so more memory is available for local PDF processing.</li>
+          </ul>
+        </section>
+        <section className="mt-6 rounded-3xl border border-(--border) bg-white p-6">
+          <h2 className="font-serif text-2xl italic">Frequently Asked Questions</h2>
+          <div className="mt-4 space-y-4 text-sm leading-7 text-(--muted)">
+            <div>
+              <h3 className="text-base font-semibold text-(--ink)">Are PDF files uploaded to a server?</h3>
+              <p>No. Supported operations run completely locally in your browser using <code>pdf-lib</code>, so sensitive documents never leave your device.</p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-(--ink)">Can I process password-protected PDFs?</h3>
+              <p>No. Remove password protection only if you are authorized to modify the document, then upload the unlocked PDF to merge, split, or rotate it.</p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-(--ink)">Does the output include watermarks or require an account?</h3>
+              <p>No. All PDF tools on DevTools Hub are free to use without watermarks, signups, or server-side queues.</p>
+            </div>
+          </div>
+        </section>
       </main>
     </SidebarScaffold>
   );

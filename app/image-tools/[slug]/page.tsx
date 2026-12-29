@@ -75,8 +75,40 @@ export default async function ImageToolPage({ params }: Props) {
         ) : (
           <section className="mt-8"><ImageToolsSuite mode={config.mode} initialTargetKb={config.initialTargetKb} toolTitle={config.title} /></section>
         )}
-        <section className="mt-10 rounded-3xl border border-(--border) bg-white p-6"><h2 className="font-serif text-2xl italic">How to Use</h2><ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-(--muted)"><li>Upload or drop one or more supported images.</li><li>Choose dimensions, size, quality, or output format.</li><li>Process the image and review the generated file details.</li><li>Download the result or a ZIP for multiple images.</li></ol></section>
-        <section className="mt-6 rounded-3xl border border-(--border) bg-white p-6"><h2 className="font-serif text-2xl italic">Frequently Asked Questions</h2><div className="mt-4 space-y-4 text-sm leading-7 text-(--muted)"><div><h3 className="text-base font-semibold text-(--ink)">Are files uploaded to a server?</h3><p>No. Resizing, compression, and conversion run in the browser with local Canvas APIs.</p></div><div><h3 className="text-base font-semibold text-(--ink)">Which formats are supported?</h3><p>JPG, PNG, WebP, GIF, BMP and SVG inputs are accepted where the browser can decode them. HEIC/HEIF conversion requires native conversion before upload.</p></div></div></section>
+        <section className="mt-10 rounded-3xl border border-(--border) bg-white p-6">
+          <h2 className="font-serif text-2xl italic">How to Use {config.title}</h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-(--muted)">
+            <li>Upload or drop one or more supported image files from your device.</li>
+            <li>Adjust the target dimensions, compression quality, maximum KB target, or output format to match your requirements.</li>
+            <li>Run the local processor and inspect the preview alongside the resulting file size and dimensions.</li>
+            <li>Download the processed image directly, or grab a convenient ZIP archive when working with multiple files.</li>
+          </ol>
+        </section>
+        <section className="mt-6 rounded-3xl border border-(--border) bg-white p-6">
+          <h2 className="font-serif text-2xl italic">Practical Tips for Better Output</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-(--muted)">
+            <li>Keep a backup of your original high-resolution file before applying lossy JPG or WebP compression.</li>
+            <li>When targeting a strict upload size such as 100 KB or 500 KB, resizing oversized dimensions first usually preserves more visual sharpness than lowering quality alone.</li>
+            <li>Use PNG for screenshots, logos, or transparent graphics, and use JPG or WebP for photographs and complex gradients.</li>
+          </ul>
+        </section>
+        <section className="mt-6 rounded-3xl border border-(--border) bg-white p-6">
+          <h2 className="font-serif text-2xl italic">Frequently Asked Questions</h2>
+          <div className="mt-4 space-y-4 text-sm leading-7 text-(--muted)">
+            <div>
+              <h3 className="text-base font-semibold text-(--ink)">Are files uploaded to a server?</h3>
+              <p>No. Resizing, compression, and format conversion run completely inside your browser using local Canvas APIs, so your images remain private on your device.</p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-(--ink)">Which formats are supported?</h3>
+              <p>JPG, PNG, WebP, GIF, BMP, and SVG inputs are accepted wherever your browser can decode them. HEIC/HEIF photos should be converted to JPG or PNG on your device before uploading.</p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-(--ink)">Will the image lose quality?</h3>
+              <p>Resizing down or applying lossy compression (JPG/WebP) reduces file size by discarding fine detail. You can adjust the quality slider to balance clarity against file size before downloading.</p>
+            </div>
+          </div>
+        </section>
       </main>
     </SidebarScaffold>
   );
