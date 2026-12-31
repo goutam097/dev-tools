@@ -44,31 +44,34 @@ export const metadata: Metadata = {
 export default function BlogIndexPage() {
   return (
     <SidebarScaffold title="Developer Blog">
-      <main className="mx-auto min-h-screen max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+      <main className="mx-auto max-w-4xl px-6 py-12">
         <Breadcrumbs items={[{ label: "Blog" }]} />
-        <h1 className="font-serif text-3xl italic text-(--ink) sm:text-4xl">Developer Guides</h1>
-        <p className="mt-3 max-w-3xl text-sm text-(--muted)">
-          Practical explanations and examples for common developer tasks, with links to tools where they help you try a workflow.
+        <h1 className="font-serif text-4xl italic text-(--ink)">Developer Guides</h1>
+        <p className="mt-3 text-sm leading-7 text-(--muted)">
+          Practical explanations, concrete examples, and step-by-step workflows covering everyday software engineering topics such as JSON formatting, Base64 encoding, choosing safe browser-based utilities, and streamlining repetitive debugging tasks. Each guide links directly to the relevant interactive tools so you can test concepts immediately.
         </p>
 
-        <section className="mt-8 grid gap-4 md:mt-10">
+        <section className="mt-8 space-y-6">
           {blogPosts.map((post) => (
-            <article key={post.slug} className="rounded-2xl border border-(--border) bg-white p-5">
-              <h2 className="mt-2 font-serif text-2xl italic text-(--ink)">{post.title}</h2>
-              <p className="mt-2 text-sm text-(--muted)">{post.description}</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="inline-flex rounded-lg bg-(--ink) px-3 py-2 font-mono text-xs uppercase tracking-widest text-(--bg)"
-                >
-                  Read article
-                </Link>
-                <Link href="/tools" className="inline-flex rounded-lg border border-(--border) px-3 py-2 font-mono text-xs uppercase tracking-widest text-(--ink)">
-                  Related tools
-                </Link>
-              </div>
+            <article key={post.slug} className="border-b border-(--border) pb-6">
+              <h2 className="font-serif text-2xl italic text-(--ink)">
+                <Link href={`/blog/${post.slug}`} className="hover:underline">{post.title}</Link>
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-(--muted)">{post.description}</p>
+              <p className="mt-2 text-xs text-(--muted)">
+                <Link href={`/blog/${post.slug}`} className="underline">Read article</Link>
+                {" · "}
+                <Link href="/tools" className="underline">Browse related tools</Link>
+              </p>
             </article>
           ))}
+        </section>
+
+        <section className="mt-8 text-sm leading-7 text-(--muted)">
+          <h2 className="font-serif text-2xl italic text-(--ink)">About these guides</h2>
+          <p className="mt-2">
+            Every article is written to complement the browser-based utilities on DevTools Hub. Instead of abstract theory, we focus on common pitfalls—like handling malformed JSON, understanding Base64 padding and size overhead, and checking whether an online utility sends data to a server before pasting sensitive inputs.
+          </p>
         </section>
       </main>
     </SidebarScaffold>

@@ -129,21 +129,17 @@ export default async function BlogPostPage({ params }: Props) {
         <p className="mt-3 text-sm text-(--muted)">{post.description}</p>
       </header>
 
-      <section className="mt-8 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
+      <section className="mt-8 text-sm leading-7 text-(--muted) [&_a]:underline [&_code]:font-mono [&_p]:mb-4">
         {post.intro.map((paragraph) => (
-          <div key={paragraph} className="text-sm leading-7 text-(--muted) [&_a]:text-(--ink) [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:font-mono [&_p]:mb-4 [&_p:last-child]:mb-0">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{paragraph}</ReactMarkdown>
-          </div>
+          <ReactMarkdown key={paragraph} remarkPlugins={[remarkGfm]}>{paragraph}</ReactMarkdown>
         ))}
       </section>
 
       {post.sections.map((section) => (
-        <section key={section.heading} className="mt-8 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
-          <h2 className="font-serif text-2xl italic text-(--ink)">{section.heading}</h2>
+        <section key={section.heading} className="mt-8 text-sm leading-7 text-(--muted) [&_a]:underline [&_code]:font-mono [&_p]:mb-4">
+          <h2 className="mb-3 font-serif text-2xl italic text-(--ink)">{section.heading}</h2>
           {section.paragraphs.map((paragraph) => (
-            <div key={paragraph} className="mt-3 text-sm leading-7 text-(--muted) [&_a]:text-(--ink) [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:font-mono [&_p]:mb-4 [&_p:last-child]:mb-0">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{paragraph}</ReactMarkdown>
-            </div>
+            <ReactMarkdown key={paragraph} remarkPlugins={[remarkGfm]}>{paragraph}</ReactMarkdown>
           ))}
         </section>
       ))}

@@ -11,58 +11,45 @@ export const metadata = createPageMetadata(
 export default function AuthorPage() {
   return (
     <SidebarScaffold title="About the Author">
-      <main className="mx-auto min-h-screen max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <section className="rounded-4xl border border-(--border) bg-white p-8 shadow-sm sm:p-10">
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-(--muted)">Publisher information</p>
-          <h1 className="mt-3 font-serif text-3xl italic text-(--ink) sm:text-4xl">
-            About the publisher and how to contact us about published content.
+      <main className="mx-auto max-w-4xl px-6 py-12">
+        <header>
+          <p className="text-xs uppercase tracking-widest text-(--muted)">Publisher information</p>
+          <h1 className="mt-2 font-serif text-4xl italic text-(--ink)">
+            Publisher and Authors
           </h1>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-(--muted)">
-            DevTools Hub is published by WebCodeveloper. This page does not identify an individual author or claim professional credentials. We welcome corrections and questions about tools or guides through the contact page.
+          <p className="mt-4 text-sm leading-7 text-(--muted)">
+            DevTools Hub is published and maintained by WebCodeDeveloper. Rather than listing individual pen names or claiming unverified personal credentials, we keep our publishing process transparent and welcome technical corrections, bug reports, and documentation updates directly through our contact page.
           </p>
-        </section>
+        </header>
 
-        <section className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <article className="rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
-            <h2 className="font-serif text-2xl italic text-(--ink)">Content and corrections</h2>
-            <p className="mt-3 text-sm leading-7 text-(--muted)">
-              The site publishes developer tools and technical guides. Pages may be revised when errors are reported or instructions change.
+        <section className="mt-8 space-y-6 text-sm leading-7 text-(--muted)">
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">How content is prepared and updated</h2>
+            <p className="mt-2">
+              Every utility page and guide on DevTools Hub is written to address a specific everyday engineering, formatting, debugging, or document task. When a browser API changes, a reader reports an edge case, or an instruction becomes unclear, we revise the affected page and update its tests where applicable.
             </p>
-            <ul className="mt-4 space-y-3 text-sm leading-7 text-(--muted)">
-              <li>Tools process values in the browser; signed-in history behavior is described in the privacy policy.</li>
-              <li>Technical articles should be checked against current documentation before production use.</li>
-              <li>Send corrections or suggestions through the contact page.</li>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li>Interactive tools run primarily inside your browser; signed-in history storage is documented explicitly in our Privacy Policy.</li>
+              <li>Technical guides include practical examples and should still be verified against official specification docs before production use.</li>
+              <li>Readers can report inaccuracies or request clarifications using the email or form on our Contact page.</li>
             </ul>
-          </article>
+          </div>
 
-          <article className="rounded-3xl border border-(--border) bg-(--surface) p-6 shadow-sm">
-            <h2 className="font-serif text-2xl italic text-(--ink)">Editorial Standards</h2>
-            <p className="mt-3 text-sm leading-7 text-(--muted)">
-              We aim to explain what each tool does and state relevant limitations. We do not publish individual author credentials on this page.
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">Editorial and testing standards</h2>
+            <p className="mt-2">
+              We aim to explain clearly what each utility accepts, how it transforms input, and what limitations apply (for example, file-size limits, browser decoding support, or password-protected PDFs). We avoid claiming artificial accuracy guarantees or publishing unverified claims.
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/editorial-policy" className="rounded-lg border border-(--border) bg-white px-3 py-2 text-sm text-(--ink)">
-                Editorial policy
-              </Link>
-              <Link href="/code-testing-policy" className="rounded-lg border border-(--border) bg-white px-3 py-2 text-sm text-(--ink)">
-                Testing policy
-              </Link>
-            </div>
-          </article>
-        </section>
+            <p className="mt-2">
+              Review our <Link href="/editorial-policy" className="underline">Editorial Policy</Link>, <Link href="/code-testing-policy" className="underline">Code Testing Policy</Link>, and <Link href="/content-update-policy" className="underline">Content Update Policy</Link> to learn how pages are maintained over time.
+            </p>
+          </div>
 
-        <section className="mt-8 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
-          <h2 className="font-serif text-2xl italic text-(--ink)">Why this matters for readers</h2>
-          <p className="mt-3 text-sm leading-7 text-(--muted)">
-            Tool behavior and data handling should be clear so readers can decide whether a utility is appropriate for their task.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/about" className="rounded-lg bg-(--ink) px-3 py-2 font-mono text-xs uppercase tracking-widest text-(--bg)">
-              About the publisher
-            </Link>
-            <Link href="/contact" className="rounded-lg border border-(--border) px-3 py-2 font-mono text-xs uppercase tracking-widest text-(--ink)">
-              Contact
-            </Link>
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">Why transparency matters for readers</h2>
+            <p className="mt-2">
+              Knowing how an online tool handles your input and who maintains it helps you decide whether a utility is appropriate for your workflow. For publisher details, visit <Link href="/about" className="underline">About DevTools Hub</Link>, or send us a message via <Link href="/contact" className="underline">Contact</Link>.
+            </p>
           </div>
         </section>
       </main>
