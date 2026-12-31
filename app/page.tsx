@@ -4,6 +4,7 @@ import { toolCatalog } from "@/lib/toolCatalog";
 import { blogPosts } from "@/lib/blogPosts";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import NewYearCountdown from "@/components/NewYearCountdown";
 
 const featuredLearningPaths = [
   {
@@ -72,6 +73,7 @@ const heroHighlights = [
 export default function HomePage() {
   return (
     <>
+      <NewYearCountdown />
       <main className="mx-auto max-w-6xl px-4 py-8 transition-[padding] duration-300 sm:px-6 sm:py-10 md:pl-(--app-left-offset,16rem)">
         <Breadcrumbs items={[{ label: "Developer Tools" }]} />
         <section className="rounded-4xl border border-(--border) bg-white/80 p-6 shadow-sm sm:p-10">
