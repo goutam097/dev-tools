@@ -11,32 +11,38 @@ export const metadata = createPageMetadata(
 export default function ContentUpdatePolicyPage() {
   return (
     <SidebarScaffold title="Content Update Policy">
-      <main className="mx-auto min-h-screen max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <section className="rounded-4xl border border-(--border) bg-white p-8 shadow-sm sm:p-10">
-          <h1 className="font-serif text-3xl italic text-(--ink) sm:text-4xl">Keeping developer content useful and current</h1>
+      <main className="mx-auto max-w-4xl px-6 py-12">
+        <header>
+          <p className="text-xs uppercase tracking-widest text-(--muted)">Policy</p>
+          <h1 className="mt-2 font-serif text-4xl italic text-(--ink)">Content Update Policy</h1>
           <p className="mt-4 text-sm leading-7 text-(--muted)">
-            Content may be updated when a tool changes, a correction is confirmed, or a reader identifies a useful improvement. The site does not claim a fixed review schedule.
+            Developer tools, browser APIs, and best practices evolve over time. DevTools Hub revises pages when a utility changes behavior, a bug or factual inaccuracy is confirmed, or a reader suggests a helpful clarification. We do not claim a fixed calendar review cycle across every page.
           </p>
-        </section>
+        </header>
 
-        <section className="mt-8 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
-          <h2 className="font-serif text-2xl italic text-(--ink)">What may be updated</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-7 text-(--muted)">
-            <li>• Tool descriptions and workflow steps.</li>
-            <li>• Code samples and practical examples.</li>
-            <li>• SEO metadata and internal linking.</li>
-            <li>• Accuracy of platform-specific guidance.</li>
-          </ul>
-        </section>
+        <section className="mt-8 space-y-6 text-sm leading-7 text-(--muted)">
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">What may be updated</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li>Tool controls, supported input formats, limitations, and step-by-step usage instructions.</li>
+              <li>Code samples, configuration snippets, and worked examples inside blog guides.</li>
+              <li>Page titles, meta descriptions, structured data, and internal links connecting related tools and guides.</li>
+              <li>Accuracy notes reflecting updated browser behavior, standards, or security recommendations.</li>
+            </ul>
+          </div>
 
-        <section className="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6 shadow-sm">
-          <h2 className="font-serif text-2xl italic text-(--ink)">When content is updated</h2>
-          <p className="mt-3 text-sm leading-7 text-(--muted)">
-            An update date is shown only when the page has a recorded update. If a page has no separate updated date, its displayed publication date should not be read as a recent review.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/editorial-policy" className="rounded-lg border border-(--border) bg-white px-3 py-2 text-sm text-(--ink)">Editorial policy</Link>
-            <Link href="/code-testing-policy" className="rounded-lg border border-(--border) bg-white px-3 py-2 text-sm text-(--ink)">Code testing policy</Link>
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">How update dates are shown</h2>
+            <p className="mt-2">
+              An updated date is displayed only when a meaningful revision has been recorded for that page. If a guide shows only its original publication date, readers should not interpret that date as a recent technical review. Minor formatting or typo fixes may be made without changing the listed revision date.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">Requesting a correction</h2>
+            <p className="mt-2">
+              If you spot outdated instructions or a broken link, email us or send the URL via our <Link href="/contact" className="underline">Contact page</Link>. You can also read our <Link href="/editorial-policy" className="underline">Editorial Policy</Link> and <Link href="/code-testing-policy" className="underline">Code Testing Policy</Link>.
+            </p>
           </div>
         </section>
       </main>
