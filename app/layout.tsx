@@ -124,20 +124,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              document.addEventListener("DOMContentLoaded", function () {
+              (function () {
+                var loaded = false;
                 var loadAdSense = function () {
+                  if (loaded) return;
+                  loaded = true;
                   var script = document.createElement("script");
                   script.async = true;
                   script.crossOrigin = "anonymous";
                   script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4344677734190475";
                   document.head.appendChild(script);
                 };
-                if (typeof window.requestIdleCallback === "function") {
-                  window.requestIdleCallback(loadAdSense, { timeout: 2000 });
-                } else {
-                  window.setTimeout(loadAdSense, 0);
-                }
-              }, { once: true });
+                ["pointerdown", "scroll", "keydown", "touchstart"].forEach(function (ev) {
+                  window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                window.addEventListener("load", function () {
+                  window.setTimeout(loadAdSense, 5000);
+                }, { once: true });
+              })();
             `,
           }}
         />
@@ -145,9 +149,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="google-analytics" strategy="afterInteractive">
+            <Script id="google-analytics" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){window.dataLayer.push(arguments);}
