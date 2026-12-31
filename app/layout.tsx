@@ -5,10 +5,15 @@ import { Suspense } from "react";
 import Script from "next/script";
 import Link from "next/link";
 import { toolCatalog } from "@/lib/toolCatalog";
+import { blogPosts } from "@/lib/blogPosts";
 import { DEFAULT_OG_IMAGE, SITE_BRAND, SITE_NAME, SITE_URL } from "@/lib/site";
+import { getAnalyticsConfig } from "@/lib/analytics";
 
-const searchActionUrl = `${SITE_URL}/tools?q={search_term_string}`;
-
+const { gaMeasurementId } = getAnalyticsConfig();
+const trackedContentPaths = [
+  ...toolCatalog.map((tool) => `/tools/${tool.slug}`),
+  ...blogPosts.map((post) => `/blog/${post.slug}`),
+];
 const structuredData = [
   {
     "@context": "https://schema.org",
@@ -16,11 +21,14 @@ const structuredData = [
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      "Browser-first developer tools for formatting JSON, decoding JWTs, testing regex, generating UUIDs, previewing Markdown, creating gradients, and converting images to Base64.",
+      "Browser-based utilities for formatting and validating developer data, encoding text, generating frontend snippets, and common engineering workflows.",
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
-      logo: DEFAULT_OG_IMAGE,
+      logo: {
+        "@type": "ImageObject",
+        url: DEFAULT_OG_IMAGE,
+      },
     },
   },
   {
@@ -28,8 +36,10 @@ const structuredData = [
     "@type": "Organization",
     name: SITE_BRAND,
     url: SITE_URL,
-    logo: DEFAULT_OG_IMAGE,
-    sameAs: [SITE_URL],
+    logo: {
+      "@type": "ImageObject",
+      url: DEFAULT_OG_IMAGE,
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "support",
@@ -47,34 +57,15 @@ export const metadata: Metadata = {
     template: "%s | DevTools Hub",
   },
   description:
-    "Free browser-native developer tools for JSON formatting, JWT decoding, Base64 conversion, regex testing, UUID generation, gradient creation, Markdown preview, and image-to-Base64 conversion.",
-  keywords: [
-    "developer tools",
-    "json formatter",
-    "jwt decoder",
-    "base64 converter",
-    "regex tester",
-    "uuid generator",
-    "markdown preview",
-    "image to base64",
-    "json formatter online free",
-    "base64 encoder online",
-    "regex tester javascript tool",
-    "uuid generator online",
-    "markdown preview online",
-    "css gradient generator online",
-    "image to base64 converter online",
-    "html formatter online free",
-    "developer tools online free",
-  ],
+    "Free browser-based tools for data cleanup and validation, scheduling, QR codes, frontend layouts, page metadata, and common developer workflows.",
   authors: [{ name: SITE_BRAND, url: SITE_URL }],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "DevTools Hub - Free Online Developer Tools & Tutorials",
+    title: "DevTools Hub - Developer Tools and Practical Guides",
     description:
-      "A complete toolkit for developers: JSON Formatter, JWT Decoder, Base64 Converter, Regex Tester, UUID Generator, Markdown Preview, Gradient Marker, and Image to Base64.",
+      "Use practical tools for data cleanup, validation, schedules, QR codes, frontend layouts, and common developer workflows.",
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -89,9 +80,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DevTools Hub - Free Online Developer Tools & Tutorials",
-    description:
-      "Use JSON Formatter, JWT Decoder, Base64 Converter, Regex Tester, UUID Generator, Markdown Preview, Gradient Marker, and Image to Base64.",
+    title: "DevTools Hub - Developer Tools and Practical Guides",
+    description: "Use practical tools for common developer tasks and browse concise technical guides.",
     images: [DEFAULT_OG_IMAGE],
   },
   icons: {
@@ -129,35 +119,55 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <head>
         <meta name="google-adsense-account" content="ca-pub-4344677734190475" />
-        {/* Google AdSense */}
-        <Script
-          async
-          strategy="afterInteractive"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4344677734190475"
-          crossOrigin="anonymous"
-        />
       </head>
       <body className="antialiased">
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-RCXG9GNY5X"
-          strategy="afterInteractive"
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                var loaded = false;
+                var loadAdSense = function () {
+                  if (loaded) return;
+                  loaded = true;
+                  var script = document.createElement("script");
+                  script.async = true;
+                  script.crossOrigin = "anonymous";
+                  script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4344677734190475";
+                  document.head.appendChild(script);
+                };
+                ["pointerdown", "scroll", "keydown", "touchstart"].forEach(function (ev) {
+                  window.addEventListener(ev, loadAdSense, { once: true, passive: true });
+                });
+                window.addEventListener("load", function () {
+                  window.setTimeout(loadAdSense, 5000);
+                }, { once: true });
+              })();
+            `,
+          }}
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-RCXG9GNY5X');
-          `}
-        </Script>
+        {gaMeasurementId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="lazyOnload"
+            />
+            <Script id="google-analytics" strategy="lazyOnload">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaMeasurementId}', { send_page_view: false });
+              `}
+            </Script>
+          </>
+        ) : null}
         <script
           type="application/ld+json"
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: structuredDataJson }}
         />
         <Suspense fallback={null}>
-          <AnalyticsTracker />
+          <AnalyticsTracker trackedContentPaths={trackedContentPaths} />
         </Suspense>
         {children}
         <footer className="border-t border-(--border) bg-white/70">

@@ -11,6 +11,12 @@ export type ToolId =
   | "gradient"
   | "image-base64"
   | "html-formatter"
+  | "csv-cleaner"
+  | "cron-builder"
+  | "json-schema"
+  | "css-grid"
+  | "meta-tags"
+  | "qr-code"
   | "history";
 
 export type User = {

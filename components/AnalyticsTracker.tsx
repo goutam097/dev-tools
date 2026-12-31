@@ -1,93 +1,55 @@
 "use client";
 
 import Script from "next/script";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { getAnalyticsConfig, trackPageVisit, trackToolUsage, trackUserLocation } from "@/lib/analytics";
-import { toolCatalogBySlug } from "@/lib/toolCatalog";
+import { getAnalyticsConfig, trackPageVisit, trackToolEvent } from "@/lib/analytics";
 
-type LocationApiResponse = {
-  country?: string | null;
-  region?: string | null;
-  city?: string | null;
+type AnalyticsTrackerProps = {
+  trackedContentPaths: string[];
 };
 
-export default function AnalyticsTracker() {
+const staticPagePaths = new Set([
+  "/",
+  "/tools",
+  "/blog",
+  "/about",
+  "/author",
+  "/contact",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/disclaimer",
+  "/editorial-policy",
+  "/content-update-policy",
+  "/code-testing-policy",
+]);
+
+export default function AnalyticsTracker({ trackedContentPaths }: AnalyticsTrackerProps) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const lastTrackedPathRef = useRef<string | null>(null);
-  const hasTrackedLocationRef = useRef(false);
-  const { gaMeasurementId, clarityProjectId } = getAnalyticsConfig();
+  const { clarityProjectId } = getAnalyticsConfig();
 
   useEffect(() => {
-    const query = searchParams.toString();
-    const fullPath = query ? `${pathname}?${query}` : pathname;
-
-    if (!fullPath || lastTrackedPathRef.current === fullPath) {
+    if (!pathname || lastTrackedPathRef.current === pathname) {
       return;
     }
 
-    trackPageVisit(fullPath, document.title);
-    lastTrackedPathRef.current = fullPath;
+    lastTrackedPathRef.current = pathname;
 
-    const toolSlug = pathname.startsWith("/tools/") ? pathname.replace("/tools/", "") : "";
-    const tool = toolCatalogBySlug[toolSlug];
-    if (tool) {
-      trackToolUsage(tool.slug, tool.title, "seo-page");
-    }
-  }, [pathname, searchParams]);
+    const isKnownContentPage = trackedContentPaths.includes(pathname);
+    const isKnownToolPage = isKnownContentPage && pathname.startsWith("/tools/");
 
-  useEffect(() => {
-    if (hasTrackedLocationRef.current) {
-      return;
+    if (isKnownContentPage || staticPagePaths.has(pathname)) {
+      trackPageVisit(pathname, document.title);
     }
 
-    hasTrackedLocationRef.current = true;
-
-    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
-    const locale = navigator.language || null;
-
-    const track = async () => {
-      try {
-        const response = await fetch("/api/analytics/location", { cache: "no-store" });
-        if (!response.ok) {
-          trackUserLocation({ timezone, locale });
-          return;
-        }
-
-        const data = (await response.json()) as LocationApiResponse;
-        trackUserLocation({
-          country: data.country,
-          region: data.region,
-          city: data.city,
-          timezone,
-          locale,
-        });
-      } catch {
-        trackUserLocation({ timezone, locale });
-      }
-    };
-
-    void track();
-  }, []);
+    if (isKnownToolPage) {
+      trackToolEvent("tool_open", pathname.slice("/tools/".length), "seo-page");
+    }
+  }, [pathname, trackedContentPaths]);
 
   return (
     <>
-      {gaMeasurementId ? (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`} strategy="afterInteractive" />
-          <Script id="ga-init" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              window.gtag = gtag;
-              gtag('js', new Date());
-              gtag('config', '${gaMeasurementId}', { send_page_view: false });
-            `}
-          </Script>
-        </>
-      ) : null}
-
       {clarityProjectId ? (
         <Script id="clarity-init" strategy="afterInteractive">
           {`

@@ -1,195 +1,71 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { createPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Disclaimer",
-  description: "Disclaimer for DevTools Hub content, tools, and external links.",
-  alternates: { canonical: `${SITE_URL}/disclaimer` },
-};
+export const metadata = createPageMetadata(
+  "Disclaimer",
+  "Limitations of DevTools Hub tools, examples, generated output, and external links.",
+  "/disclaimer",
+);
 
 export default function DisclaimerPage() {
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="bg-linear-to-r from-orange-600 via-red-500 to-pink-600 text-white">
-        <div className="max-w-6xl mx-auto px-6 py-20 text-center">
-          <span className="inline-block px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-sm font-medium">
-            Legal Notice
-          </span>
-          <h1 className="mt-6 text-4xl md:text-6xl font-bold">
-            Disclaimer
-          </h1>
-          <p className="mt-6 text-lg text-orange-100 max-w-3xl mx-auto">
-            Please read this disclaimer carefully before using
-            DevTools Hub and the interactive utilities provided on this website.
-          </p>
-          <p className="mt-4 text-sm text-orange-200">
-            Review the current terms before use.
-          </p>
-        </div>
-      </section>
-      {/* Home Redirect */}
-      <section className="py-8 bg-orange-50">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <Link href="/" className="inline-flex items-center px-6 py-3 bg-white hover:bg-orange-200 text-orange-900 rounded-lg font-semibold transition border border-orange-200">
-            ← Back to Home
-          </Link>
-        </div>
-      </section>
-      {/* Main Content */}
-      <section className="py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="bg-white rounded-3xl shadow-xl overflow-hidden">
-            {/* Header */}
-            <div className="p-10 border-b border-slate-100">
-              <h2 className="text-3xl font-bold text-slate-900 mb-4">
-                Website Disclaimer
-              </h2>
-              <p className="text-lg leading-relaxed text-slate-600">
-                The tools and information provided on DevTools Hub (webcodeveloper.co.in) are intended
-                for general informational and technical purposes only. By using this
-                website, you acknowledge and agree to the terms outlined
-                in this disclaimer.
-              </p>
-            </div>
-            {/* Disclaimer Points */}
-            <div className="p-10 space-y-8">
-              {/* Point 1 */}
-              <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center text-2xl">
-                  ℹ️
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                    Informational Purpose Only
-                  </h3>
-                  <p className="leading-relaxed">
-                    The information provided on this website is for
-                    general informational purposes only and should
-                    not be considered professional, legal, financial,
-                    or technical advice.
-                  </p>
-                </div>
-              </div>
-              {/* Point 2 */}
-              <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-2xl">
-                  ✔️
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                    Accuracy of Information
-                  </h3>
-                  <p className="leading-relaxed">
-                    While we strive to keep all information accurate,
-                    current, and reliable, WebCodeDeveloper makes no
-                    warranties or guarantees regarding the completeness,
-                    reliability, suitability, or accuracy of any content.
-                  </p>
-                </div>
-              </div>
-              {/* Point 3 */}
-              <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-2xl">
-                  ⚠️
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                    Use at Your Own Risk
-                  </h3>
-                  <p className="leading-relaxed">
-                    Any action you take based on the information
-                    found on this website is strictly at your own risk.
-                    You are responsible for evaluating the accuracy
-                    and usefulness of any information before making decisions.
-                  </p>
-                </div>
-              </div>
-              {/* Point 4 */}
-              <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-2xl bg-red-100 flex items-center justify-center text-2xl">
-                  🛡️
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                    Limitation of Liability
-                  </h3>
-                  <p className="leading-relaxed">
-                    WebCodeDeveloper shall not be liable for any
-                    losses, damages, interruptions, or consequences
-                    arising from the use of this website, its content,
-                    or reliance on any information provided herein.
-                  </p>
-                </div>
-              </div>
-              {/* Point 5 */}
-              <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl">
-                  🔗
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                    External Links
-                  </h3>
-                  <p className="leading-relaxed">
-                    This website may contain links to external
-                    websites for convenience and reference purposes.
-                    The inclusion of such links does not imply
-                    endorsement, approval, or responsibility for
-                    third-party content, products, or services.
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">
-                  📢
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                    Advertising and Monetization
-                  </h3>
-                  <p className="leading-relaxed">
-                    Some pages may display Google AdSense advertising to support the free availability of tools and tutorials. Ads are shown for monetization purposes and do not constitute endorsements of third-party products or services.
-                  </p>
-                </div>
-              </div>
-            </div>
-            {/* Acceptance Notice */}
-            <div className="bg-orange-50 border-t border-orange-100 p-10">
-              <div className="flex items-start gap-4">
-                <div className="text-3xl">📄</div>
-                <div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                    Acceptance of Disclaimer
-                  </h3>
-                  <p className="leading-relaxed">
-                    By continuing to use this website, you acknowledge
-                    that you have read, understood, and agreed to
-                    this disclaimer and its terms.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* CTA Section */}
-      <section className="bg-slate-900 text-white py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-6">
-            Need More Information?
-          </h2>
-          <p className="text-slate-300 text-lg mb-8">
-            If you have any questions regarding this disclaimer or any
-            information on our website, please contact us.
-          </p>
-          <a href="/contact" className="inline-flex items-center px-8 py-4 bg-orange-500 hover:bg-orange-600 rounded-xl font-semibold transition-all duration-300">
-            Contact Us
-          </a>
-        </div>
-      </section>
-    </div>
+    <main className="mx-auto max-w-4xl px-6 py-12 text-slate-800">
+      <p><Link href="/" className="underline">Back to Home</Link></p>
+      <h1 className="mt-4 font-serif text-4xl italic text-slate-900">Disclaimer</h1>
+      <p className="mt-4 leading-7">
+        The tools, calculators, converters, code examples, and technical guides published on DevTools Hub (webcodeveloper.co.in) are provided for general informational and developer-workflow purposes only. By accessing or using this website, you acknowledge and agree to the limitations described below.
+      </p>
 
+      <section className="mt-8 space-y-6">
+        <div>
+          <h2 className="text-2xl font-semibold text-slate-900">Informational Purpose Only</h2>
+          <p className="mt-2 leading-7">
+            Content on this website is intended as a convenient reference for everyday software engineering, formatting, debugging, and document tasks. Nothing published on DevTools Hub constitutes legal, financial, tax, accounting, security, or professional engineering advice. Always consult a qualified professional before relying on generated output for regulated, contractual, or high-stakes decisions.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold text-slate-900">Accuracy of Tool Output and Guides</h2>
+          <p className="mt-2 leading-7">
+            We strive to keep every utility and article accurate, tested, and up to date. However, WebCodeDeveloper makes no warranties or guarantees—express or implied—regarding completeness, reliability, precision, availability, or suitability for a particular use case. Browser-based calculations such as salary estimates, CGPA conversions, regex matching, cron schedules, JSON schema checks, font conversions, and image or PDF transformations should always be verified against your own requirements before production use.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold text-slate-900">Use at Your Own Risk</h2>
+          <p className="mt-2 leading-7">
+            Any action you take based on information or output generated by this website is strictly at your own risk. Keep backups of original files, source code, and documents before formatting, converting, compressing, merging, splitting, or rotating them. Never submit passwords, private keys, production access tokens, or confidential customer records into online tools unless you understand how your browser and session history handle that data.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold text-slate-900">Limitation of Liability</h2>
+          <p className="mt-2 leading-7">
+            To the fullest extent permitted by applicable law, WebCodeDeveloper and DevTools Hub shall not be liable for any direct, indirect, incidental, consequential, or special damages—including data loss, corrupted files, calculation errors, downtime, or business interruption—arising from the use of or inability to use this website, its utilities, or any content linked from it.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold text-slate-900">External Links and Third-Party Services</h2>
+          <p className="mt-2 leading-7">
+            DevTools Hub may link to external documentation, open-source repositories, and third-party resources for reference and convenience. Inclusion of an external link does not imply endorsement, sponsorship, or responsibility for the accuracy, security, or privacy practices of any third-party website.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold text-slate-900">Advertising and Monetization</h2>
+          <p className="mt-2 leading-7">
+            Some pages display Google AdSense advertising to help support hosting and ongoing maintenance so these developer tools and guides remain free to use. Advertisements are served by third-party networks and do not represent endorsements of advertised products or services, nor do they influence the output of our tools or editorial policies.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold text-slate-900">Acceptance and Contact</h2>
+          <p className="mt-2 leading-7">
+            Continued use of DevTools Hub indicates that you have read, understood, and accepted this disclaimer. If you spot a bug, inaccuracy, or broken utility, or have questions about this notice, please reach out through our <Link href="/contact" className="underline">Contact page</Link> or review our <Link href="/terms-and-conditions" className="underline">Terms and Conditions</Link> and <Link href="/privacy-policy" className="underline">Privacy Policy</Link>.
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }

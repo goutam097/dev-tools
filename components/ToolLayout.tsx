@@ -18,6 +18,11 @@ import {
   Link2,
   X,
   Clock3,
+  CalendarClock,
+  FileSpreadsheet,
+  Grid2X2,
+  Tags,
+  QrCode,
 } from "lucide-react";
 import Link from "next/link";
 import { ReactNode, useEffect, useMemo, useState } from "react";
@@ -25,7 +30,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useAuthStore } from "@/lib/authStore";
 import { ToolId } from "@/lib/types";
-import { trackToolUsage } from "@/lib/analytics";
+import { trackToolEvent } from "@/lib/analytics";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -50,6 +55,12 @@ const tools: { id: ToolId; name: string; icon: typeof Code2; href?: string }[] =
   { id: "gradient", name: "Gradient Maker", icon: Palette, href: "/tools/gradient-marker" },
   { id: "image-base64", name: "Image to Base64", icon: ImageIcon, href: "/tools/image-to-base64" },
   { id: "html-formatter", name: "HTML Formatter", icon: ImageIcon, href: "/tools/html-formatter" },
+  { id: "csv-cleaner", name: "CSV Data Cleaner", icon: FileSpreadsheet, href: "/tools/csv-data-cleaner" },
+  { id: "cron-builder", name: "Cron Builder", icon: CalendarClock, href: "/tools/cron-expression-builder" },
+  { id: "json-schema", name: "JSON Schema", icon: Braces, href: "/tools/json-schema-playground" },
+  { id: "css-grid", name: "CSS Grid Generator", icon: Grid2X2, href: "/tools/css-grid-generator" },
+  { id: "meta-tags", name: "Meta Tag Generator", icon: Tags, href: "/tools/meta-tag-generator" },
+  { id: "qr-code", name: "Bulk QR Code Generator", icon: QrCode, href: "/tools/bulk-qr-code-generator" },
   { id: "history", name: "History", icon: History },
 ];
 
@@ -78,7 +89,8 @@ export default function ToolLayout({ activeTool, onToolSelect, children }: ToolL
       return;
     }
 
-    trackToolUsage(activeToolMeta.id, activeToolMeta.name, "app-shell");
+    const toolSlug = activeToolMeta.href?.split("/").pop() ?? activeToolMeta.id;
+    trackToolEvent("tool_open", toolSlug, "app-shell");
   }, [activeTool]);
 
   const logout = async () => {
@@ -224,11 +236,7 @@ export default function ToolLayout({ activeTool, onToolSelect, children }: ToolL
               <Menu size={16} />
             </button>
             <h1 className="font-serif text-xl italic md:text-2xl">{currentTool}</h1>
-            <span className="hidden font-mono text-xs uppercase tracking-widest text-[var(--muted)] sm:inline">v2 secure</span>
           </div>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-center font-mono text-[10px] uppercase tracking-widest text-emerald-700">
-            system online
-          </span>
         </header>
 
         <div className="mx-auto max-w-6xl p-4 sm:p-6 md:p-8">{children}</div>
