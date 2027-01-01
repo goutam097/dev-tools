@@ -11,44 +11,40 @@ export const metadata = createPageMetadata(
 export default function EditorialPolicyPage() {
   return (
     <SidebarScaffold title="Editorial Policy">
-      <main className="mx-auto min-h-screen max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <section className="rounded-4xl border border-(--border) bg-white p-8 shadow-sm sm:p-10">
-          <h1 className="font-serif text-3xl italic text-(--ink) sm:text-4xl">Editorial standards for trustworthy developer guidance</h1>
+      <main className="mx-auto max-w-4xl px-6 py-12">
+        <header>
+          <p className="text-xs uppercase tracking-widest text-(--muted)">Policy</p>
+          <h1 className="mt-2 font-serif text-4xl italic text-(--ink)">Editorial Policy</h1>
           <p className="mt-4 text-sm leading-7 text-(--muted)">
-            DevTools Hub publishes developer utilities and selected technical guides. The publisher is WebCodeveloper; no individual author credentials are claimed on this site.
+            DevTools Hub publishes free browser-based developer utilities, file tools, and practical technical guides. The site is published by WebCodeDeveloper, and we do not claim individual academic or professional credentials on behalf of anonymous authors.
           </p>
-        </section>
+        </header>
 
-        <section className="mt-8 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
+        <section className="mt-8 space-y-6 text-sm leading-7 text-(--muted)">
+          <div>
             <h2 className="font-serif text-2xl italic text-(--ink)">What we prioritize</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-7 text-(--muted)">
-              <li>• Accuracy, clarity, and practical usefulness.</li>
-              <li>• Clear descriptions of tool behavior, input rules, and limitations.</li>
-              <li>• Practical steps and examples that readers can check themselves.</li>
-              <li>• Disclosure that the site may display Google AdSense advertising.</li>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li>Accuracy, plain language, and practical usefulness for developers and students.</li>
+              <li>Clear explanations of what each tool accepts, how it processes input, and any known limits.</li>
+              <li>Concrete examples and steps that readers can verify directly inside their own browsers.</li>
+              <li>Open disclosure that advertising (such as Google AdSense) helps keep these utilities free to use.</li>
             </ul>
-          </article>
+          </div>
 
-          <article className="rounded-3xl border border-(--border) bg-(--surface) p-6 shadow-sm">
+          <div>
             <h2 className="font-serif text-2xl italic text-(--ink)">What we avoid</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-7 text-(--muted)">
-              <li>• Keyword stuffing and low-value content.</li>
-              <li>• Unverified claims or misleading instructions.</li>
-              <li>• Overly generic advice with no concrete example.</li>
-              <li>• Thin content that fails to help the reader complete a task.</li>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li>Keyword stuffing, misleading titles, or duplicate pages targeting the same query.</li>
+              <li>Fabricated reviews, fake ratings, or unverified claims about privacy and accuracy.</li>
+              <li>Overly generic filler content that fails to help readers solve a real problem.</li>
             </ul>
-          </article>
-        </section>
+          </div>
 
-        <section className="mt-8 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
-          <h2 className="font-serif text-2xl italic text-(--ink)">Review process</h2>
-          <p className="mt-3 text-sm leading-7 text-(--muted)">
-            We aim to explain the subject directly and correct issues when they are identified. This policy describes editorial goals; it does not imply that every article has been independently reviewed by a named subject-matter expert.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/content-update-policy" className="rounded-lg border border-(--border) px-3 py-2 text-sm text-(--ink)">Content update policy</Link>
-            <Link href="/code-testing-policy" className="rounded-lg border border-(--border) px-3 py-2 text-sm text-(--ink)">Code testing policy</Link>
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">Corrections and review process</h2>
+            <p className="mt-2">
+              We aim to present technical information clearly and correct mistakes promptly when they are identified. This policy reflects our editorial goals and does not imply formal peer review by an external standards body. To report an error, visit our <Link href="/contact" className="underline">Contact page</Link>. You can also review our <Link href="/content-update-policy" className="underline">Content Update Policy</Link> and <Link href="/code-testing-policy" className="underline">Code Testing Policy</Link>.
+            </p>
           </div>
         </section>
       </main>

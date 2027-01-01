@@ -11,32 +11,41 @@ export const metadata = createPageMetadata(
 export default function CodeTestingPolicyPage() {
   return (
     <SidebarScaffold title="Code Testing Policy">
-      <main className="mx-auto min-h-screen max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <section className="rounded-4xl border border-(--border) bg-white p-8 shadow-sm sm:p-10">
-          <h1 className="font-serif text-3xl italic text-(--ink) sm:text-4xl">How to interpret code examples</h1>
+      <main className="mx-auto max-w-4xl px-6 py-12">
+        <header>
+          <p className="text-xs uppercase tracking-widest text-(--muted)">Policy</p>
+          <h1 className="mt-2 font-serif text-4xl italic text-(--ink)">Code Testing Policy</h1>
           <p className="mt-4 text-sm leading-7 text-(--muted)">
-            A code example is an illustration of a technique, not a guarantee that it has been tested in every runtime, dependency version, or production environment. Where a page describes a specific test or runtime, that evidence should be stated on that page.
+            DevTools Hub publishes browser-based utilities and illustrative code snippets to help developers understand formats, APIs, and everyday workflows. A code example is meant to demonstrate a technique clearly—it is not a guarantee that the snippet has been verified in every runtime, browser version, framework, or production environment.
           </p>
-        </section>
+        </header>
 
-        <section className="mt-8 rounded-3xl border border-(--border) bg-white p-6 shadow-sm">
-          <h2 className="font-serif text-2xl italic text-(--ink)">Testing principles</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-7 text-(--muted)">
-            <li>• Check the relevant language or platform documentation before adopting an example.</li>
-            <li>• Validate generated output in the target application and environment.</li>
-            <li>• Do not use sample values as credentials or production configuration.</li>
-            <li>• Report an incorrect example with its page URL through the contact page.</li>
-          </ul>
-        </section>
+        <section className="mt-8 space-y-6 text-sm leading-7 text-(--muted)">
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">Testing principles</h2>
+            <p className="mt-2">
+              Before adopting any snippet or tool output in production code, review it carefully against your own project requirements:
+            </p>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li>Check official language, runtime, or specification documentation (such as MDN or RFCs) for edge cases and browser compatibility.</li>
+              <li>Validate generated outputs—including JSON schemas, TypeScript interfaces, cron expressions, regex patterns, and meta tags—inside your target application.</li>
+              <li>Never paste production passwords, private keys, API tokens, or customer records into sample code or online utilities.</li>
+              <li>Report any broken example or unexpected behavior with the page URL and a minimal non-sensitive reproduction via our Contact page.</li>
+            </ul>
+          </div>
 
-        <section className="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6 shadow-sm">
-          <h2 className="font-serif text-2xl italic text-(--ink)">What this means for readers</h2>
-          <p className="mt-3 text-sm leading-7 text-(--muted)">
-            This policy does not claim that all examples are covered by an automated test suite. The published material and build checks do not substitute for testing in your application.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/editorial-policy" className="rounded-lg border border-(--border) bg-white px-3 py-2 text-sm text-(--ink)">Editorial policy</Link>
-            <Link href="/privacy-policy" className="rounded-lg border border-(--border) bg-white px-3 py-2 text-sm text-(--ink)">Privacy policy</Link>
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">What our automated checks cover</h2>
+            <p className="mt-2">
+              Our repository includes automated checks for core utility helpers, TypeScript type checking, and basic SEO metadata validation across built pages. However, those checks do not guarantee every prose snippet across every article has been executed against every third-party library version.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-2xl italic text-(--ink)">Related policies</h2>
+            <p className="mt-2">
+              For more context on how content is written, maintained, and handled, read our <Link href="/editorial-policy" className="underline">Editorial Policy</Link>, <Link href="/content-update-policy" className="underline">Content Update Policy</Link>, and <Link href="/privacy-policy" className="underline">Privacy Policy</Link>.
+            </p>
           </div>
         </section>
       </main>
